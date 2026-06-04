@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tes Placement Tilawati — Kenzo</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #FFF8F5;
+    --bg2:      #FFFFFF;
+    --bg3:      #FFF0EA;
+    --border:   rgba(0,0,0,0.08);
+    --text:     #1A1A2E;
+    --text2:    #6B6B80;
+
+    --pink:     #E8407A;
+    --orange:   #F47B20;
+    --yellow:   #F9C21A;
+    --green:    #8DC63F;
+    --blue:     #29ABE2;
+    --purple:   #7B5EA7;
+
+    --easy:     #8DC63F;
+    --medium:   #29ABE2;
+    --hard:     #E8407A;
+    --warn:     #F47B20;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -180px; right: -180px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(41,171,226,0.10) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -180px; left: -180px;
+    width: 450px; height: 450px;
+    background: radial-gradient(circle, rgba(232,64,122,0.08) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    position: relative; z-index: 1;
+  }
+
+  /* Header */
+  .header { margin-bottom: 36px; animation: fadeDown 0.6s ease both; }
+  .header-top {
+    display: flex; align-items: center;
+    justify-content: space-between; margin-bottom: 10px;
+  }
+  .brand {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    background: linear-gradient(90deg, var(--pink), var(--orange), var(--yellow), var(--green), var(--blue), var(--purple));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .progress-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .progress-label { font-size: 12px; color: var(--text2); }
+  .progress-track {
+    width: 120px; height: 5px;
+    background: rgba(0,0,0,0.08); border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--orange), var(--yellow), var(--green), var(--blue));
+    border-radius: 3px; transition: width 0.4s ease; width: 0%;
+  }
+
+  h1 { font-size: 28px; font-weight: 700; color: var(--text); margin-bottom: 6px; line-height: 1.2; }
+  .subtitle { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+  /* Legend */
+  .legend {
+    display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap;
+    animation: fadeUp 0.5s 0.2s ease both;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text2); }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* Section */
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .section-badge {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 14px; border-radius: 20px; color: #fff;
+  }
+  .badge-easy   { background: var(--green); }
+  .badge-medium { background: var(--blue); }
+  .badge-hard   { background: var(--pink); }
+
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+  .section-count { font-size: 12px; color: var(--text2); }
+
+  /* Cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+
+  .card {
+    background: var(--bg2);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative; overflow: hidden;
+    user-select: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .card.easy::before   { background: var(--green); }
+  .card.medium::before { background: var(--blue); }
+  .card.hard::before   { background: var(--pink); }
+
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+  .card:hover::before { opacity: 1; }
+
+  .card.state-lancar {
+    border-color: rgba(141,198,63,0.5);
+    background: rgba(141,198,63,0.05);
+  }
+  .card.state-lancar::before { opacity: 1; background: var(--green); }
+
+  .card.state-perlu {
+    border-color: rgba(244,123,32,0.5);
+    background: rgba(244,123,32,0.05);
+  }
+  .card.state-perlu::before { opacity: 1; background: var(--orange); }
+
+  .card.state-belum {
+    border-color: rgba(232,64,122,0.5);
+    background: rgba(232,64,122,0.05);
+  }
+  .card.state-belum::before { opacity: 1; background: var(--pink); }
+
+  .card-num {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.1em; color: var(--text2);
+    margin-bottom: 10px; text-transform: uppercase;
+  }
+
+  .card-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 30px;
+    text-align: right; direction: rtl;
+    line-height: 1.9; color: var(--text);
+    margin-bottom: 12px;
+    min-height: 60px;
+    display: flex; align-items: center; justify-content: flex-end;
+  }
+
+  .card-actions { display: flex; gap: 5px; margin-top: 4px; }
+  .btn-status {
+    flex: 1; padding: 7px 4px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    font-size: 10px; font-weight: 600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer; transition: all 0.15s ease;
+    color: var(--text2); text-align: center;
+  }
+  .btn-lancar:hover, .card.state-lancar .btn-lancar {
+    background: rgba(141,198,63,0.15);
+    border-color: var(--green); color: var(--green);
+  }
+  .btn-perlu:hover, .card.state-perlu .btn-perlu {
+    background: rgba(244,123,32,0.15);
+    border-color: var(--orange); color: var(--orange);
+  }
+  .btn-belum:hover, .card.state-belum .btn-belum {
+    background: rgba(232,64,122,0.15);
+    border-color: var(--pink); color: var(--pink);
+  }
+
+  /* Summary */
+  .summary {
+    background: var(--bg2);
+    border: 1.5px solid var(--border);
+    border-radius: 18px; padding: 24px;
+    margin-top: 40px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    animation: fadeUp 0.5s 0.3s ease both;
+  }
+  .summary-title {
+    font-size: 13px; font-weight: 700;
+    color: var(--text2); text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 16px;
+  }
+  .summary-stats {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 12px; margin-bottom: 20px;
+  }
+  .stat {
+    border-radius: 12px; padding: 16px 12px;
+    text-align: center;
+  }
+  .stat-num { font-size: 30px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: 11px; font-weight: 500; }
+
+  .stat-lancar { background: rgba(141,198,63,0.1); }
+  .stat-lancar .stat-num   { color: var(--green); }
+  .stat-lancar .stat-label { color: var(--green); }
+
+  .stat-perlu { background: rgba(244,123,32,0.1); }
+  .stat-perlu .stat-num   { color: var(--orange); }
+  .stat-perlu .stat-label { color: var(--orange); }
+
+  .stat-belum { background: rgba(232,64,122,0.1); }
+  .stat-belum .stat-num   { color: var(--pink); }
+  .stat-belum .stat-label { color: var(--pink); }
+
+  .result-box {
+    background: var(--bg3); border-radius: 12px;
+    padding: 14px 16px; font-size: 13px;
+    color: var(--text2); line-height: 1.7; min-height: 48px;
+  }
+  .result-box b { color: var(--text); }
+
+  .notes-area { margin-top: 18px; }
+  .notes-label {
+    font-size: 12px; font-weight: 700;
+    color: var(--text2); margin-bottom: 8px;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  textarea {
+    width: 100%;
+    background: var(--bg3);
+    border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 12px 14px;
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px; line-height: 1.6;
+    resize: vertical; min-height: 80px;
+    outline: none; transition: border-color 0.2s;
+  }
+  textarea:focus { border-color: var(--blue); }
+  textarea::placeholder { color: var(--text2); opacity: 0.5; }
+
+  .btn-reset {
+    display: block; width: 100%; margin-top: 14px;
+    padding: 12px; border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: transparent; color: var(--text2);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s ease; letter-spacing: 0.04em;
+  }
+  .btn-reset:hover { background: var(--bg3); color: var(--text); border-color: rgba(0,0,0,0.15); }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .section:nth-child(1) { animation-delay: 0.1s; }
+  .section:nth-child(2) { animation-delay: 0.2s; }
+  .section:nth-child(3) { animation-delay: 0.3s; }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 22px; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .card-arabic { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-top">
+      <div class="brand">Batas.study · Tilawati</div>
+      <div class="progress-bar-wrap">
+        <span class="progress-label" id="progLabel">0 / 20</span>
+        <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+      </div>
+    </div>
+    <h1>Tes Placement Tilawati</h1>
+    <div class="subtitle">Kenzo · Pertemuan 1 — Baca setiap kartu, lalu tandai hasilnya: Lancar, Perlu Perbaikan, atau Belum Bisa.</div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Lancar</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div>Perlu Perbaikan</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--pink)"></div>Belum Bisa</div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-badge badge-easy">Mudah</div>
+      <div class="section-line"></div>
+      <div class="section-count">2 kartu</div>
+    </div>
+    <div class="cards" id="easy-cards"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-badge badge-medium">Sedang</div>
+      <div class="section-line"></div>
+      <div class="section-count">9 kartu</div>
+    </div>
+    <div class="cards" id="medium-cards"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-badge badge-hard">Sulit</div>
+      <div class="section-line"></div>
+      <div class="section-count">9 kartu</div>
+    </div>
+    <div class="cards" id="hard-cards"></div>
+  </div>
+
+  <div class="summary">
+    <div class="summary-title">Hasil Asesmen</div>
+    <div class="summary-stats">
+      <div class="stat stat-lancar">
+        <div class="stat-num" id="cnt-lancar">0</div>
+        <div class="stat-label">Lancar</div>
+      </div>
+      <div class="stat stat-perlu">
+        <div class="stat-num" id="cnt-perlu">0</div>
+        <div class="stat-label">Perlu Perbaikan</div>
+      </div>
+      <div class="stat stat-belum">
+        <div class="stat-num" id="cnt-belum">0</div>
+        <div class="stat-label">Belum Bisa</div>
+      </div>
+    </div>
+    <div class="result-box" id="result-text">Tandai setiap kartu untuk melihat hasil placement.</div>
+    <div class="notes-area">
+      <div class="notes-label">Catatan Guru</div>
+      <textarea placeholder="Tulis catatan khusus tentang bacaan Kenzo di sini..."></textarea>
+    </div>
+    <button class="btn-reset" onclick="resetAll()">Reset Semua</button>
+  </div>
+
+</div>
+<script>
+const data = {
+  easy: [
+    { arabic: "بِسْمِ اللهِ", id: "e1" },
+    { arabic: "الْحَمْدُ لِلّٰهِ", id: "e2" },
+  ],
+  medium: [
+    { arabic: "قُلْ هُوَ اللهُ أَحَدٌ", id: "m1" },
+    { arabic: "وَلَمْ يَكُنْ لَّهُ كُفُوًا أَحَدٌ", id: "m2" },
+    { arabic: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ", id: "m3" },
+    { arabic: "فَصَلِّ لِرَبِّكَ وَانْحَرْ", id: "m4" },
+    { arabic: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ", id: "m5" },
+    { arabic: "مِنْ شَرِّ مَا خَلَقَ", id: "m6" },
+    { arabic: "وَمِنْ شَرِّ النَّفَّاثَاتِ فِى الْعُقَدِ", id: "m7" },
+    { arabic: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ", id: "m8" },
+    { arabic: "مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ", id: "m9" },
+  ],
+  hard: [
+    { arabic: "سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى ۝ الَّذِي خَلَقَ فَسَوَّىٰ", id: "h1" },
+    { arabic: "وَالَّذِي قَدَّرَ فَهَدَىٰ ۝ وَالَّذِي أَخْرَجَ الْمَرْعَىٰ", id: "h2" },
+    { arabic: "فَجَعَلَهُ غُثَاءً أَحْوَىٰ ۝ سَنُقْرِئُكَ فَلَا تَنسَىٰ", id: "h3" },
+    { arabic: "إِلَّا مَا شَاءَ اللَّهُ ۚ إِنَّهُ يَعْلَمُ الْجَهْرَ وَمَا يَخْفَىٰ", id: "h4" },
+    { arabic: "وَنُيَسِّرُكَ لِلْيُسْرَىٰ ۝ فَذَكِّرْ إِن نَّفَعَتِ الذِّكْرَىٰ", id: "h5" },
+    { arabic: "سَيَذَّكَّرُ مَن يَخْشَىٰ ۝ وَيَتَجَنَّبُهَا الْأَشْقَى", id: "h6" },
+    { arabic: "الَّذِي يَصْلَى النَّارَ الْكُبْرَىٰ ۝ ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحْيَىٰ", id: "h7" },
+    { arabic: "قَدْ أَفْلَحَ مَن تَزَكَّىٰ ۝ وَذَكَرَ اسْمَ رَبِّهِ فَصَلَّىٰ", id: "h8" },
+    { arabic: "بَلْ تُؤْثِرُونَ الْحَيَاةَ الدُّنْيَا ۝ وَالْآخِرَةُ خَيْرٌ وَأَبْقَىٰ", id: "h9" },
+  ]
+};
+
+const states = {};
+let totalAnswered = 0;
+const totalCards = 20;
+
+function createCard(item, level) {
+  const div = document.createElement('div');
+  div.className = `card ${level}`;
+  div.id = `card-${item.id}`;
+  const labelMap = { easy: 'Mudah', medium: 'Sedang', hard: 'Sulit' };
+  div.innerHTML = `
+    <div class="card-num">${labelMap[level]} · ${item.id.toUpperCase()}</div>
+    <div class="card-arabic">${item.arabic}</div>
+    <div class="card-actions">
+      <button class="btn-status btn-lancar" onclick="setStatus('${item.id}','lancar')">✓ Lancar</button>
+      <button class="btn-status btn-perlu" onclick="setStatus('${item.id}','perlu')">~ Perbaiki</button>
+      <button class="btn-status btn-belum" onclick="setStatus('${item.id}','belum')">✗ Belum</button>
+    </div>
+  `;
+  return div;
+}
+
+function setStatus(id, status) {
+  const card = document.getElementById(`card-${id}`);
+  const prev = states[id];
+  card.classList.remove('state-lancar','state-perlu','state-belum');
+  card.classList.add(`state-${status}`);
+  states[id] = status;
+  if (!prev) totalAnswered++;
+  updateProgress();
+  updateSummary();
+}
+
+function updateProgress() {
+  const pct = (totalAnswered / totalCards) * 100;
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progLabel').textContent = `${totalAnswered} / ${totalCards}`;
+}
+
+function updateSummary() {
+  const vals = Object.values(states);
+  const lancar = vals.filter(v => v === 'lancar').length;
+  const perlu  = vals.filter(v => v === 'perlu').length;
+  const belum  = vals.filter(v => v === 'belum').length;
+
+  document.getElementById('cnt-lancar').textContent = lancar;
+  document.getElementById('cnt-perlu').textContent  = perlu;
+  document.getElementById('cnt-belum').textContent  = belum;
+
+  const total = vals.length;
+  let result = '';
+
+  if (total === 0) {
+    result = 'Tandai setiap kartu untuk melihat hasil placement.';
+  } else if (total < totalCards) {
+    result = `<b>${total} dari ${totalCards} kartu</b> sudah ditandai. Lanjutkan hingga semua selesai.`;
+  } else {
+    const hardIds = ['h1','h2','h3','h4','h5','h6','h7','h8','h9'];
+    const medIds  = ['m1','m2','m3','m4','m5','m6','m7','m8','m9'];
+    const hardLancar = hardIds.filter(id => states[id] === 'lancar').length;
+    const hardPerlu  = hardIds.filter(id => states[id] === 'perlu').length;
+    const medLancar  = medIds.filter(id => states[id] === 'lancar').length;
+
+    let level = '', note = '';
+    if (hardLancar >= 7) {
+      level = 'Jilid 5–6';
+      note  = 'Kenzo siap di level lanjut. Fokus pada kelancaran dan ketepatan bacaan panjang.';
+    } else if (hardLancar >= 4 || (hardPerlu >= 4 && medLancar >= 7)) {
+      level = 'Jilid 3–4';
+      note  = 'Kenzo berada di level menengah-atas. Perlu penguatan pada bacaan ayat yang lebih panjang.';
+    } else if (medLancar >= 6) {
+      level = 'Jilid 2–3';
+      note  = 'Kenzo cukup kuat di level dasar. Perlu pembiasaan membaca rangkaian ayat lebih panjang.';
+    } else {
+      level = 'Jilid 1–2';
+      note  = 'Kenzo perlu penguatan di bacaan dasar terlebih dahulu sebelum naik level.';
+    }
+    result = `<b>Rekomendasi Level: ${level}</b><br>${note}<br><br>Lancar: ${lancar} kartu &nbsp;·&nbsp; Perlu perbaikan: ${perlu} kartu &nbsp;·&nbsp; Belum bisa: ${belum} kartu`;
+  }
+  document.getElementById('result-text').innerHTML = result;
+}
+
+function resetAll() {
+  Object.keys(states).forEach(k => delete states[k]);
+  totalAnswered = 0;
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('state-lancar','state-perlu','state-belum'));
+  updateProgress();
+  updateSummary();
+}
+
+data.easy.forEach(item   => document.getElementById('easy-cards').appendChild(createCard(item, 'easy')));
+data.medium.forEach(item => document.getElementById('medium-cards').appendChild(createCard(item, 'medium')));
+data.hard.forEach(item   => document.getElementById('hard-cards').appendChild(createCard(item, 'hard')));
+</script>
+</body>
+</html>
